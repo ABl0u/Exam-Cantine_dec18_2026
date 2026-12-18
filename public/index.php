@@ -8,7 +8,7 @@ require_once __DIR__ . '/../src/Prix.php';
 
 use App\Database;
 use App\Validation;
-App\Annulation;
+use App\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 

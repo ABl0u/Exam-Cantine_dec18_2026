@@ -9,4 +9,7 @@ var_dump(calculerMontant(3000, 33, 3, 64));
 var_dump(calculerMontant(3000, 25, 4, 71)); 
 var_dump(calculerMontant(4500, 21, 5, 77));
 var_dump(calculerMontant(4500, 21, 5, 2)); 
+var_dump(calculerMontant(4500, 1, 1, 3)); 
+var_dump(calculerMontant(4500, 21, 5, 77)); 
+var_dump(calculerMontant(4500, 21, 5, 2));  
 ?>
