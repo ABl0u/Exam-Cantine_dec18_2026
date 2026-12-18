@@ -22,7 +22,8 @@
 | 2026-12-21 16:08    | T8 : réponses aux questions dans `NOTES.md`, vérification du dépôt en ligne                     | f09a7d6                                  | Les 43 cas                                      | Dépôt vérifié en navigation privée avec Tahina                                               |
 | 2026-18-12<br>14:34 | T3: R3 the delai of the 2 days, fichier: Disponibilite.php                                      | bf21e744851a0631bd3147fb05c113b9ca26a257 | N1-15 until N-17                                | Aritina got it                                                                               |
 | 2026-18-12<br>15:53 | T3 : R4 (disponibilité jour par jour), fichier src/Disponibilite.php                            | 2c4b0c69085a5a51d091e8d364120cfc3dedbec9 | N1-18 until N1-24                               | and we tested the niveau, all works fine                                                     |
-| 2026-18-12<br>16:28 | T5 : R5 prix de base et majoration express, fichier src/Prix.php`                               |                                          | N-02 until N-06                                 | works well                                                                                   |
+| 2026-18-12<br>16:28 | T5 : R5 prix de base et majoration express, fichier src/Prix.php`                               | ba56c7ef20e18cad59ecd7622f1428b7afba9bb3 | N-02 until N-06                                 | works well                                                                                   |
+| 2026-18-12<br>16:41 | R6 remise grand groupe de 10 %, fichier src/Prix.php                                            |                                          | N2-06,N2-07                                     | works well                                                                                   |
 
 ## Difficultés rencontrées
 

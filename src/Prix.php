@@ -7,6 +7,9 @@ function calculerMontant($prixCouvert,$couverts,$nbJours,$ecart){
         $montant = $montant + intdiv($montant, 10);
     }
 
+    if ($repas>=100){
+        $montant=$montant- intdiv($montant,10);
+    }
     return $montant;
 }
 ?>
