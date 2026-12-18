@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../src/Disponibilte.php';
 
 use App\Database;
 use App\Validation;
@@ -51,11 +52,20 @@ Flight::route('POST /reserver', function () {
         afficherAccueil($pdo, implode(' ', $erreurs), 'erreur', $post, $dateJourBrut);
         return;
     }
+    if (!delaiSuffisant($dateJour->format('Y-m-d'), $debut->format('Y-m-d'))) {
+        afficherAccueil($pdo, 'R3 : la réservation doit commencer au moins 2 jours après la date du jour.', 'erreur', $post, $dateJourBrut);
+        return;
+    }
 
-    $prix = 0;
-    foreach ($menus as $m) {
-        if ($m['code'] === $v['menu']) {
-            $prix = (int) $m['prix'];
+    if (!placesDisponibles($pdo, $debut->format('Y-m-d'), $fin->format('Y-m-d'), $v['couverts'])) {
+        afficherAccueil($pdo, 'R4 : pas assez de places (maximum 120 couverts par jour).', 'erreur', $post, $dateJourBrut);
+        return;
+    }
+
+        $prix = 0;
+        foreach ($menus as $m) {
+            if ($m['code'] === $v['menu']) {
+                $prix = (int) $m['prix'];
         }
     }
     $nbJours = $debut->diff($fin)->days + 1;
