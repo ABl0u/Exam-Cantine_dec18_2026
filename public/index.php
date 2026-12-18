@@ -8,6 +8,7 @@ require_once __DIR__ . '/../src/Prix.php';
 
 use App\Database;
 use App\Validation;
+App\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -90,4 +91,54 @@ Flight::route('POST /reserver', function () {
     afficherAccueil($pdo, 'Réservation enregistrée pour ' . $v['client'] . '. Montant : ' . number_format($montant, 0, ',', ' ') . ' Ar.', 'succes', [], $dateJourBrut);
 });
 
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+
+    $post         = Flight::request()->data->getData();
+    $dateJourBrut = trim((string) ($post['date_jour'] ?? ''));
+    $dateJour     = Validation::date($dateJourBrut);
+
+    if ($dateJour === null) {
+        afficherAccueil($pdo, 'La date du jour est invalide.', 'erreur', [], $dateJourBrut);
+        return;
+    }
+
+    $reservation = false;
+    if (ctype_digit($id)) {
+        $stmt = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+        $stmt->execute([':id' => (int) $id]);
+        $reservation = $stmt->fetch();
+    }
+    if ($reservation === false) {
+        afficherAccueil($pdo, "Annulation refusée : la réservation n° $id n'existe pas.", 'erreur', [], $dateJourBrut);
+        return;
+    }
+    if ($reservation['statut'] === 'annulee') {
+        afficherAccueil($pdo, "Annulation refusée : la réservation n° $id est déjà annulée.", 'erreur', [], $dateJourBrut);
+        return;
+    }
+
+    $debut      = Validation::date($reservation['date_debut']);
+    $ecart      = Annulation::ecart($dateJour, $debut);
+    $pourcentage = Annulation::pourcentage($ecart);
+
+    if ($pourcentage === null) {
+        afficherAccueil($pdo, "Annulation refusée : la réservation n° $id a déjà commencé.", 'erreur', [], $dateJourBrut);
+        return;
+    }
+
+    $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
+
+    $stmt = $pdo->prepare(
+        "UPDATE reservations
+         SET statut = 'annulee', date_annulation = :date_annulation, remboursement = :remboursement
+         WHERE id = :id"
+    );
+    $stmt->execute([
+        ':date_annulation' => $dateJour->format('Y-m-d'),
+        ':remboursement'   => $remboursement,
+        ':id'              => (int) $id,
+    ]);
+    afficherAccueil($pdo, "Réservation n° $id annulée. Remboursement : $remboursement Ar ($pourcentage %).", 'succes', [], $dateJourBrut);
+});
 Flight::start();
