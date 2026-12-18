@@ -42,4 +42,24 @@ final class Validation
 
         return ($d !== false && $d->format('Y-m-d') === $texte) ? $d : null;
     }
+    public static function periode(string $debutBrut, string $finBrut): array
+    {
+        $debut = self::date($debutBrut);
+        $fin   = self::date($finBrut);
+
+        if ($debut === null || $fin === null) {
+            return ['erreurs' => ['Les dates doivent être au format AAAA-MM-JJ et exister.'], 'nbJours' => 0, 'debut' => null, 'fin' => null];
+        }
+        if ($fin < $debut) {
+            return ['erreurs' => ['Le dernier jour ne peut pas précéder le premier jour.'], 'nbJours' => 0, 'debut' => $debut, 'fin' => $fin];
+        }
+
+        $nbJours = $debut->diff($fin)->days + 1;   // même jour = 1 jour
+
+        if ($nbJours > 5) {
+            return ['erreurs' => ['La réservation ne peut pas dépasser 5 jours.'], 'nbJours' => $nbJours, 'debut' => $debut, 'fin' => $fin];
+        }
+
+        return ['erreurs' => [], 'nbJours' => $nbJours, 'debut' => $debut, 'fin' => $fin];
+    }
 }

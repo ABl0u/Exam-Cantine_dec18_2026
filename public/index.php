@@ -32,8 +32,6 @@ Flight::route('POST /reserver', function () {
     $post         = Flight::request()->data->getData();
     $dateJourBrut = trim((string) ($post['date_jour'] ?? ''));
     $dateJour     = Validation::date($dateJourBrut);
-    $debut        = Validation::date((string) ($post['date_debut'] ?? ''));
-    $fin          = Validation::date((string) ($post['date_fin'] ?? ''));
 
     $resultat = Validation::saisie($post, $menus);
     $erreurs  = $resultat['erreurs'];
@@ -42,11 +40,12 @@ Flight::route('POST /reserver', function () {
     if ($dateJour === null) {
         $erreurs[] = 'La date du jour est invalide.';
     }
-    if ($debut === null || $fin === null) {
-        $erreurs[] = 'Les dates doivent être au format AAAA-MM-JJ.';
-    } elseif ($fin < $debut) {
-        $erreurs[] = 'Le dernier jour ne peut pas précéder le premier jour.';
-    }
+    
+    $periode  = Validation::periode((string) ($post['date_debut'] ?? ''), (string) ($post['date_fin'] ?? ''));
+    $erreurs  = array_merge($erreurs, $periode['erreurs']);
+    $debut    = $periode['debut'];
+    $fin      = $periode['fin'];
+    $nbJours  = $periode['nbJours'];
 
     if ($erreurs !== []) {
         afficherAccueil($pdo, implode(' ', $erreurs), 'erreur', $post, $dateJourBrut);

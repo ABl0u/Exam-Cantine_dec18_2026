@@ -20,7 +20,11 @@
 | 2026-12-18 15:21 | R1 · Couverts avec virgule                             |                | N1-07                           | >> Le nombre de couverts par jour doit être un entier de 1 à 50.               |
 | 2026-12-18 15:22 | R1 · Menu inconnu                                      |                | N1-08                           | Impossible, les menus sont des sélécteur donc impossible de procéder à ce test |
 | 2026-12-18 15:23 | R1 · Limite haute : 50 couverts                        |                | N1-09                           | >> Réservation enregistrée pour Rakoto.                                        |
-|                  |                                                        |                |                                 |                                                                                |
+| 2026-12-18 15:30 | R2 · Fin avant le début                                |                | N1-10                           | >> Le dernier jour ne peut pas précéder le premier jour.                       |
+| 2026-12-18 15:31 | R2 · Date qui n'existe pas                             |                | N1-11                           | >> Les dates doivent être au format AAAA-MM-JJ et exister.                     |
+| 2026-12-18 15:32 | R2 · Mauvais format de date                            |                | N1-12                           | >> Les dates doivent être au format AAAA-MM-JJ et exister.                     |
+| 2026-12-18 15:33 | R2 · Six jours de suite                                |                | N1-13                           | >> La réservation ne peut pas dépasser 5 jours.                                |
+| 2026-12-18 15:34 | R2 · Limite : cinq jours de suite                      |                | N1-14                           | >> Réservation enregistrée pour Rakoto.                                        |
 
 ## Difficultés rencontrées
 
