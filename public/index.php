@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../src/Disponibilte.php';
+require_once __DIR__ . '/../src/Prix.php';
 
 use App\Database;
 use App\Validation;
@@ -69,7 +70,8 @@ Flight::route('POST /reserver', function () {
         }
     }
     $nbJours = $debut->diff($fin)->days + 1;
-    $montant = $prix * $v['couverts'] * $nbJours;
+    $ecart   = (int) $dateJour->diff($debut)->format('%r%a');
+    $montant = calculerMontant($prix, $v['couverts'], $nbJours, $ecart);
 
     $stmt = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, date_reservation)
@@ -85,7 +87,7 @@ Flight::route('POST /reserver', function () {
         ':date_reservation' => $dateJour->format('Y-m-d'),
     ]);
 
-    afficherAccueil($pdo, 'Réservation enregistrée pour ' . $v['client'] . '.', 'succes', [], $dateJourBrut);
+    afficherAccueil($pdo, 'Réservation enregistrée pour ' . $v['client'] . '. Montant : ' . number_format($montant, 0, ',', ' ') . ' Ar.', 'succes', [], $dateJourBrut);
 });
 
 Flight::start();
